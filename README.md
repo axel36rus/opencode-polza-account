@@ -102,18 +102,6 @@ https://polza.ai/api/v1/models?type=chat&include_providers=true&include_capabili
 
 Примеры ID: `polza/deepseek/deepseek-v4.1-flash-1214#high`, `polza/anthropic/claude-sonnet-5.6#max`, `polza/qwen/qwen4-35b-a3b#none`.
 
-### Совместимость с opencode-rub-cost
-
-`opencode-rub-cost` определяет валюту по `<baseURL>/models` и видит у Polza.ai `RUB`, тогда как OpenCode хранит стоимость в USD. Если вы используете оба плагина, добавьте `polza` в `usdProviders` настроек `opencode-rub-cost`:
-
-```jsonc
-{
-  "usdProviders": ["polza"]
-}
-```
-
-Иначе rub-cost покажет USD-значения как рубли.
-
 ## Безопасность
 
 - API-ключи хранятся в штатном хранилище аккаунтов OpenCode. Плагин не пишет их в свои файлы, `Store`, логи или ответы GUI.
@@ -127,7 +115,6 @@ https://polza.ai/api/v1/models?type=chat&include_providers=true&include_capabili
 
 - **Плагин или виджет не виден**: убедитесь, что плагин включён в **Settings → Extensions → Plugins** и разрешена capability `server-rpc`. После обновления плагина закройте и откройте настройки или перезапустите OpenCode.
 - **Браузер не вернулся на localhost**: вставьте полный callback-URL из адресной строки браузера на странице настроек плагина.
-- **Неверный баланс или цены с opencode-rub-cost**: настройте `usdProviders: ["polza"]`, как указано выше.
 - **В списке остался старый ручной провайдер PolzaAI**: удалите его из секции `providers` в `opencode.jsonc` и перезапустите OpenCode.
 
 ## Разработка

@@ -102,18 +102,6 @@ Reasoning variants are created from the catalog's `capabilities.reasoning_effort
 
 Example IDs: `polza/deepseek/deepseek-v4.1-flash-1214#high`, `polza/anthropic/claude-sonnet-5.6#max`, `polza/qwen/qwen4-35b-a3b#none`.
 
-### Using with opencode-rub-cost
-
-`opencode-rub-cost` detects the currency from `<baseURL>/models` and sees `RUB` for Polza.ai, while OpenCode stores costs in USD. If you use both plugins, add `polza` to `usdProviders` in `opencode-rub-cost` options:
-
-```jsonc
-{
-  "usdProviders": ["polza"]
-}
-```
-
-Otherwise rub-cost will display USD values as rubles.
-
 ## Security
 
 - API keys stay in OpenCode's credential store. The plugin does not write them to its own files, plugin `Store`, logs, or GUI responses.
@@ -127,7 +115,6 @@ Otherwise rub-cost will display USD values as rubles.
 
 - **Plugin or widget is not visible**: make sure the plugin is enabled in **Settings → Extensions → Plugins** and the `server-rpc` capability was accepted. Reopen settings or restart OpenCode after updating the plugin.
 - **Browser does not return to localhost**: paste the full callback URL from the browser address bar into the plugin settings page.
-- **Wrong balance or prices with opencode-rub-cost**: configure `usdProviders: ["polza"]` as described above.
 - **Old manual PolzaAI provider is still listed**: remove it from the `providers` section of `opencode.jsonc` and restart OpenCode.
 
 ## Development
