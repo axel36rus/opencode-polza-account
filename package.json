@@ -1,0 +1,53 @@
+{
+  "name": "opencode-polza-account",
+  "version": "0.1.0",
+  "description": "Polza.ai provider (OAuth/API key), models and account balance widget for OpenCode Desktop",
+  "license": "MIT",
+  "author": "axel36rus",
+  "type": "module",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "polza",
+    "polza-ai",
+    "llm",
+    "ai-provider"
+  ],
+  "homepage": "https://github.com/axel36rus/opencode-polza-account#readme",
+  "bugs": {
+    "url": "https://github.com/axel36rus/opencode-polza-account/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/axel36rus/opencode-polza-account.git"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./rpc": "./src/rpc.ts",
+    "./gui-experimental": "./gui/plugin.toml"
+  },
+  "files": [
+    "src",
+    "gui",
+    "README.md",
+    "README.ru.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p gui/tsconfig.json --noEmit",
+    "selfcheck": "bun run scripts/selfcheck.ts",
+    "check:integration": "pwsh -NoProfile -File scripts/integration-check.ps1"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.6.7"
+  },
+  "overrides": {
+    "tar": "^8.2.3",
+    "minimatch": "^11.0.28",
+    "glob": "^15.0.17"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
