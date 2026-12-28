@@ -1,29 +1,29 @@
 # opencode-polza-account
 
-[Русский](README.ru.md) | English
+Русский | [English](README.en.md)
 
-Polza.ai provider and account balance widget for **OpenCode Desktop 2.6.7+**.
+Провайдер Polza.ai и виджет баланса аккаунта для **OpenCode Desktop 2.6.7+**.
 
-The plugin adds Polza.ai to OpenCode as a regular provider with OAuth or API-key sign-in, a catalog of chat models with prices and reasoning variants, and a compact balance widget in the sidebar.
+Плагин добавляет Polza.ai в OpenCode как обычного провайдера: вход через OAuth или по API-ключу, каталог chat-моделей с ценами и режимами рассуждений, а также компактный виджет баланса в боковой панели.
 
-## Requirements
+## Требования
 
-- OpenCode Desktop 2.6.7 or newer (GUI contract 1.22)
-- An account at [polza.ai](https://polza.ai)
+- OpenCode Desktop 2.6.7 или новее (контракт GUI 1.22)
+- Аккаунт на [polza.ai](https://polza.ai)
 
-The provider and `/connect` integration also work in the OpenCode CLI/TUI; the balance widget is Desktop-only.
+Провайдер и интеграция `/connect` работают также в OpenCode CLI/TUI; виджет баланса доступен только в Desktop.
 
-## Installation
+## Установка
 
-### From npm (recommended)
+### Из npm (рекомендуется)
 
 ```bash
 opencode plugin add opencode-polza-account
 ```
 
-### Manual
+### Вручную
 
-Add the package to the `plugins` array in the global config `~/.config/opencode/opencode.jsonc`:
+Добавьте пакет в массив `plugins` глобального конфига `~/.config/opencode/opencode.jsonc`:
 
 ```jsonc
 {
@@ -32,7 +32,7 @@ Add the package to the `plugins` array in the global config `~/.config/opencode/
 }
 ```
 
-To use a local checkout, put its absolute path in the same array:
+Для локальной копии репозитория укажите её абсолютный путь в том же массиве:
 
 ```jsonc
 {
@@ -40,47 +40,47 @@ To use a local checkout, put its absolute path in the same array:
 }
 ```
 
-After installing, restart or reload OpenCode, then open **Settings → Extensions → Plugins → Polza.ai**, enable the plugin and allow the `server-rpc` capability (the GUI calls the plugin's server side through it). Only `server-rpc` is requested; the GUI has no network, process, shell or workspace-write access.
+После установки перезапустите или перезагрузите OpenCode, затем откройте **Settings → Extensions → Plugins → Polza.ai**, включите плагин и разрешите capability `server-rpc` (через неё GUI вызывает серверную часть плагина). Запрашивается только `server-rpc`; у GUI нет доступа к сети, процессам, shell или записи в рабочую папку.
 
-## Connecting an account
+## Подключение аккаунта
 
 ### OAuth
 
-1. Open **Settings → Extensions → Plugins → Polza.ai → Configure** (or the `/connect` command → `Polza.ai`).
-2. Click **Sign in with Polza.ai** and approve access in the browser.
-3. Polza.ai redirects to a temporary `http://127.0.0.1:<port>/callback` address. The plugin exchanges the code for an API key and stores it in OpenCode's credential store.
+1. Откройте **Settings → Extensions → Plugins → Polza.ai → Configure** (или `/connect` → `Polza.ai`).
+2. Нажмите **«Войти через Polza.ai»** и подтвердите доступ в браузере.
+3. Polza.ai перенаправит браузер на временный адрес `http://127.0.0.1:<порт>/callback`. Плагин обменяет код на API-ключ и сохранит его в хранилище аккаунтов OpenCode.
 
-If the browser cannot open the localhost callback, copy the full address from the browser's address bar and paste it into the **Complete sign-in** field on the plugin settings page.
+Если браузер не смог открыть localhost, скопируйте полный адрес из адресной строки и вставьте его в поле **«Завершить вход»** на странице настроек плагина.
 
-OAuth returns a regular Polza.ai API key; signing in again for the same organization rotates it. Revoke keys in the Polza.ai dashboard.
+OAuth выдаёт обычный API-ключ Polza.ai; повторный вход в ту же организацию ротирует его. Отозвать ключи можно в кабинете Polza.ai.
 
-### Manual API key
+### API-ключ вручную
 
-Create a key in [Polza.ai dashboard → API keys](https://polza.ai/dashboard/api-keys) and enter it on the plugin settings page (or via `/connect` → `Polza.ai` → `Polza.ai API key`). The field is shown only while no account is connected.
+Создайте ключ в [кабинете Polza.ai → API-ключи](https://polza.ai/dashboard/api-keys) и введите его на странице настроек плагина (или через `/connect` → `Polza.ai` → `API-ключ Polza.ai`). Поле показывается только пока аккаунт не подключён.
 
-MCP tokens are not needed and are not used.
+MCP-токены не нужны и не используются.
 
-## Usage
+## Использование
 
-- **Sidebar widget**: the bottom of the left sidebar shows `Polza.ai` and the current balance. Click it to open a popover with account name/email, balance, key limit and usage, update time, and buttons **Refresh**, **Dashboard**, **Configure**.
-- **Auto-refresh**: the balance refreshes every 60 seconds. Clicking the widget, completing sign-in, credential events and the command below refresh it immediately.
-- **Settings page**: shows the connected account or sign-in options.
-- **Commands**:
-  - `Polza: Обновить аккаунт` — refresh the account and balance now
-  - `Polza: Настройки аккаунта` — open plugin settings
-  - `Polza: Войти через Polza.ai` — open settings and start OAuth
+- **Виджет в сайдбаре**: внизу левой боковой панели отображаются `Polza.ai` и текущий баланс. По клику открывается поповер с именем/email, балансом, лимитом и расходом ключа, временем обновления и кнопками **«Обновить»**, **«Кабинет»**, **«Настроить»**.
+- **Автообновление**: баланс обновляется каждые 60 секунд. Клик по виджету, завершение входа, события credential и команда ниже обновляют его сразу.
+- **Страница настроек**: показывает подключённый аккаунт или варианты входа.
+- **Команды**:
+  - `Polza: Обновить аккаунт` — обновить аккаунт и баланс сейчас
+  - `Polza: Настройки аккаунта` — открыть настройки плагина
+  - `Polza: Войти через Polza.ai` — открыть настройки и запустить OAuth
 
-## Models, prices and reasoning
+## Модели, цены и режимы рассуждений
 
-The catalog is loaded from:
+Каталог загружается с:
 
 ```text
 https://polza.ai/api/v1/models?type=chat&include_providers=true&include_capabilities=true
 ```
 
-The provider uses the OpenAI-compatible endpoint `https://polza.ai/api/v1`. The catalog maps context/output limits, tools, image/PDF input support, temperature support, prices and reasoning variants. It refreshes every 6 hours; if loading fails, it retries after 5 minutes.
+Провайдер использует OpenAI-совместимый endpoint `https://polza.ai/api/v1`. Из каталога переносятся лимиты контекста/ответа, поддержка инструментов, изображений/PDF, температуры, цены и варианты рассуждений. Каталог обновляется раз в 6 часов; при ошибке загрузки повтор через 5 минут.
 
-Prices in the Polza catalog are in RUB per 1M tokens. OpenCode expects USD per 1M tokens, so the plugin converts them using the Central Bank of Russia rate from `https://www.cbr-xml-daily.ru/daily_json.js` (fallback `81.9`). To pin a rate:
+Цены в каталоге Polza указаны в рублях за 1 млн токенов. OpenCode ожидает USD за 1 млн токенов, поэтому плагин пересчитывает их по курсу ЦБ РФ с `https://www.cbr-xml-daily.ru/daily_json.js` (fallback `81.9`). Чтобы зафиксировать курс:
 
 ```jsonc
 {
@@ -93,18 +93,18 @@ Prices in the Polza catalog are in RUB per 1M tokens. OpenCode expects USD per 1
 }
 ```
 
-Long-context price tiers (`top_provider.pricing.overrides`) are not used; base prices are shown.
+Повышенные цены для длинного контекста (`top_provider.pricing.overrides`) не используются — показываются базовые цены.
 
-Reasoning variants are created from the catalog's `capabilities.reasoning_effort.values` and `reasoning_toggle` data. Polza.ai ignores top-level `reasoning_effort`, so the plugin sends the mode in the request body:
+Варианты рассуждений создаются по данным каталога `capabilities.reasoning_effort.values` и `reasoning_toggle`. Polza.ai игнорирует верхнеуровневый `reasoning_effort`, поэтому плагин передаёт режим в теле запроса:
 
-- level: `{ "reasoning": { "effort": "high" } }`
-- disabled: `{ "reasoning": { "enabled": false } }`
+- уровень: `{ "reasoning": { "effort": "high" } }`
+- выключение: `{ "reasoning": { "enabled": false } }`
 
-Example IDs: `polza/deepseek/deepseek-v4.1-flash-1214#high`, `polza/anthropic/claude-sonnet-5.6#max`, `polza/qwen/qwen4-35b-a3b#none`.
+Примеры ID: `polza/deepseek/deepseek-v4.1-flash-1214#high`, `polza/anthropic/claude-sonnet-5.6#max`, `polza/qwen/qwen4-35b-a3b#none`.
 
-### Using with opencode-rub-cost
+### Совместимость с opencode-rub-cost
 
-`opencode-rub-cost` detects the currency from `<baseURL>/models` and sees `RUB` for Polza.ai, while OpenCode stores costs in USD. If you use both plugins, add `polza` to `usdProviders` in `opencode-rub-cost` options:
+`opencode-rub-cost` определяет валюту по `<baseURL>/models` и видит у Polza.ai `RUB`, тогда как OpenCode хранит стоимость в USD. Если вы используете оба плагина, добавьте `polza` в `usdProviders` настроек `opencode-rub-cost`:
 
 ```jsonc
 {
@@ -112,25 +112,25 @@ Example IDs: `polza/deepseek/deepseek-v4.1-flash-1214#high`, `polza/anthropic/cl
 }
 ```
 
-Otherwise rub-cost will display USD values as rubles.
+Иначе rub-cost покажет USD-значения как рубли.
 
-## Security
+## Безопасность
 
-- API keys stay in OpenCode's credential store. The plugin does not write them to its own files, plugin `Store`, logs, or GUI responses.
-- The widget receives only account data: name/email, balance, key limits/usage and timestamps.
-- Network requests go only to `polza.ai` and `www.cbr-xml-daily.ru` over HTTPS.
-- Requests carrying the API key and the OAuth token exchange reject HTTP redirects.
-- OAuth uses PKCE S256, a random `state` and a one-time loopback listener on `127.0.0.1` that closes after sign-in or after a 5-minute timeout. A callback with a wrong `state` is rejected without cancelling the pending sign-in.
-- The GUI part requests only the `server-rpc` capability.
+- API-ключи хранятся в штатном хранилище аккаунтов OpenCode. Плагин не пишет их в свои файлы, `Store`, логи или ответы GUI.
+- Виджет получает только данные аккаунта: имя/email, баланс, лимиты/расход ключа и время обновления.
+- Сетевые запросы идут только на `polza.ai` и `www.cbr-xml-daily.ru` по HTTPS.
+- Запросы с API-ключом и обмен OAuth-кода не выполняют HTTP-редиректы.
+- OAuth использует PKCE S256, случайный `state` и одноразовый loopback-listener на `127.0.0.1`, который закрывается после входа или через 5 минут. Callback с неверным `state` отклоняется, не отменяя ожидающий вход.
+- GUI-часть запрашивает только capability `server-rpc`.
 
-## Troubleshooting
+## Решение проблем
 
-- **Plugin or widget is not visible**: make sure the plugin is enabled in **Settings → Extensions → Plugins** and the `server-rpc` capability was accepted. Reopen settings or restart OpenCode after updating the plugin.
-- **Browser does not return to localhost**: paste the full callback URL from the browser address bar into the plugin settings page.
-- **Wrong balance or prices with opencode-rub-cost**: configure `usdProviders: ["polza"]` as described above.
-- **Old manual PolzaAI provider is still listed**: remove it from the `providers` section of `opencode.jsonc` and restart OpenCode.
+- **Плагин или виджет не виден**: убедитесь, что плагин включён в **Settings → Extensions → Plugins** и разрешена capability `server-rpc`. После обновления плагина закройте и откройте настройки или перезапустите OpenCode.
+- **Браузер не вернулся на localhost**: вставьте полный callback-URL из адресной строки браузера на странице настроек плагина.
+- **Неверный баланс или цены с opencode-rub-cost**: настройте `usdProviders: ["polza"]`, как указано выше.
+- **В списке остался старый ручной провайдер PolzaAI**: удалите его из секции `providers` в `opencode.jsonc` и перезапустите OpenCode.
 
-## Development
+## Разработка
 
 ```bash
 npm install
@@ -139,17 +139,17 @@ npm run selfcheck
 npm run check:integration
 ```
 
-- `typecheck` checks the server and GUI TypeScript sources.
-- `selfcheck` (requires Bun) validates model mapping, OAuth loopback flow, state checks and error cleanup.
-- `check:integration` starts an isolated OpenCode 2.6.7 server on a private port with its own config, data directory and database; it does not touch a running OpenCode instance. It checks integration registration, provider/models, reasoning variants and RPC methods.
+- `typecheck` проверяет TypeScript серверной и GUI-частей.
+- `selfcheck` (нужен Bun) проверяет маппинг моделей, OAuth loopback, проверку `state` и очистку при ошибках.
+- `check:integration` запускает изолированный сервер OpenCode 2.6.7 на отдельном порту со своими конфигом, данными и БД; он не трогает работающий OpenCode. Проверяются регистрация интеграции, провайдер и модели, варианты рассуждений и RPC-методы.
 
-## Limitations
+## Ограничения
 
-- The GUI widget requires OpenCode Desktop 2.6.7+ (experimental GUI API, contract 1.22); a future Desktop update may require plugin changes.
-- The plugin does not use Polza.ai MCP features.
-- User name and email appear only when allowed by the OAuth consent screen and are cached in OpenCode's plugin storage for the widget.
-- Prices are approximate USD conversions at the CBR rate; long-context `overrides` are not included.
+- GUI-виджет требует OpenCode Desktop 2.6.7+ (экспериментальный GUI API, контракт 1.22); будущее обновление Desktop может потребовать изменений плагина.
+- MCP-возможности Polza.ai плагин не использует.
+- Имя и email показываются, только если разрешены на экране согласия OAuth, и кэшируются в хранилище плагина OpenCode для виджета.
+- Цены в USD приблизительные — по курсу ЦБ; тиры `overrides` для длинного контекста не учитываются.
 
-## License
+## Лицензия
 
 MIT

@@ -30,7 +30,7 @@
     "src",
     "gui",
     "README.md",
-    "README.ru.md",
+    "README.en.md",
     "LICENSE"
   ],
   "scripts": {
