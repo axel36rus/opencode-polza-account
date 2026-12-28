@@ -420,8 +420,7 @@ export default plugin.defineWindow((ctx) => {
     )
     return ui.row(
       {
-        key: "polza-account-footer",
-        w: "full",
+        key: "polza-account-pill",
         px: 8,
         py: 6,
         gap: 6,
@@ -433,7 +432,13 @@ export default plugin.defineWindow((ctx) => {
         focusable: true,
         onPress: view.Handler(() => {
           void refresh(true)
-          Popover.Toggle({ id: "account", anchorKey: "polza-account-footer", triggerKey: "polza-account-footer" })
+          Popover.Toggle({
+            id: "account",
+            anchorKey: "polza-account-pill",
+            triggerKey: "polza-account-pill",
+            side: "bottom",
+            align: "end",
+          })
         }),
       },
       [ui.text("Polza.ai", { size: 12, color: "text-weak", noWrap: true }), ui.row({ gap: 4, align: "center" }, price)],
@@ -599,10 +604,10 @@ export default plugin.defineWindow((ctx) => {
   }
 
   ctx.AddSlot({
-    id: "footer",
-    at: "sidebar.footer",
+    id: "titlebar",
+    at: "titlebar.end",
     order: 100,
-    render: (view) => view.Memo("polza-footer", version(), () => footerContent(view)),
+    render: (view) => view.Memo("polza-titlebar", version(), () => footerContent(view)),
   })
 
   ctx.AddPopover({
