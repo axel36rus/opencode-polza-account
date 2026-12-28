@@ -1,6 +1,6 @@
 {
   "name": "opencode-polza-account",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Polza.ai provider (OAuth/API key), models and account balance widget for OpenCode Desktop",
   "license": "MIT",
   "author": "axel36rus",
