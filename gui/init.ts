@@ -366,6 +366,20 @@ export default plugin.defineWindow((ctx) => {
     }
 
     if (account.error) rows.push(ui.text(account.error, { color: "status-danger", size: 12, wrap: true }))
+    if (account.error) {
+      rows.push(
+        ui.button({
+          key: "popover-reconnect",
+          text: t("reconnect"),
+          variant: "primary",
+          size: "small",
+          onPress: view.Handler(() => {
+            Popover.Close()
+            Layout.OpenSettings("account")
+          }),
+        }),
+      )
+    }
     rows.push(ui.text(t("updated", { time: formatTime(account.updatedAt) }), { color: "text-weaker", size: 11 }))
     rows.push(ui.divider({}))
     rows.push(
@@ -591,6 +605,24 @@ export default plugin.defineWindow((ctx) => {
             onPress: view.Handler(() => System.OpenExternal(DASHBOARD_URL)),
           }),
         ]),
+      )
+      rows.push(ui.divider({}))
+      rows.push(ui.text(t("reconnectTitle"), { weight: "semibold", size: 13 }))
+      rows.push(ui.text(t("reconnectHint"), { color: "text-weak", size: 12, wrap: true }))
+      rows.push(oauthSection(view))
+      rows.push(ui.divider({}))
+      rows.push(keySection(view))
+      rows.push(ui.divider({}))
+      rows.push(ui.text(t("logoutTitle"), { weight: "semibold", size: 13 }))
+      rows.push(ui.text(t("logoutHint"), { color: "text-weak", size: 12, wrap: true }))
+      rows.push(
+        ui.button({
+          key: "settings-open-providers",
+          text: t("openProviders"),
+          variant: "neutral",
+          size: "small",
+          onPress: view.Handler(() => Layout.OpenSettings("providers")),
+        }),
       )
     } else {
       rows.push(ui.text(t("notConnected"), { color: "text-weak", size: 13 }))

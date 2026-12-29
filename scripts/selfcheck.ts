@@ -18,14 +18,15 @@ for (const model of models) {
 }
 
 const deepseek = models.find((m) => m.id === "deepseek/deepseek-v4.1-flash-1214")!
+const deepseekRaw = raw.find((m) => m.id === "deepseek/deepseek-v4.1-flash-1214")!
 assert.ok(deepseek, "deepseek model present")
 assert.ok(deepseek.variants.some((v) => v.id === "high" && (v.body as any)?.reasoning?.effort === "high"))
 assert.ok(deepseek.variants.some((v) => v.id === "none"))
 assert.ok(!deepseek.variants.some((v) => (v.body as any)?.reasoning?.effort === undefined && (v.body as any)?.reasoning?.enabled !== false))
 assert.ok(deepseek.capabilities.tools, "deepseek tools")
 assert.ok(deepseek.capabilities.input.includes("image"), "deepseek image input")
-assert.ok(Math.abs(deepseek.cost[0]!.input - 12.33821 / RATE) < 1e-6, "deepseek cost converted")
-assert.ok(Math.abs(deepseek.cost[0]!.cache.read - 0.30845525 / RATE) < 1e-6, "deepseek cache read converted")
+assert.ok(Math.abs(deepseek.cost[0]!.input - Number(deepseekRaw.top_provider?.pricing?.prompt_per_million) / RATE) < 1e-6, "deepseek cost converted")
+assert.ok(Math.abs(deepseek.cost[0]!.cache.read - Number(deepseekRaw.top_provider?.pricing?.input_cache_read_per_million) / RATE) < 1e-6, "deepseek cache read converted")
 
 const glm = models.find((m) => m.id === "z-ai/glm-5.4")!
 assert.ok(glm, "glm model present")

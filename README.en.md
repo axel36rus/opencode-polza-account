@@ -4,7 +4,7 @@
 
 Polza.ai provider and account balance widget for **OpenCode Desktop 2.6.7+**.
 
-The plugin adds Polza.ai to OpenCode as a regular provider with OAuth or API-key sign-in, a catalog of chat models with prices and reasoning variants, and a compact balance widget in the sidebar.
+The plugin adds Polza.ai to OpenCode as a regular provider with OAuth or API-key sign-in, a catalog of chat models with prices and reasoning variants, and a compact balance widget in the titlebar.
 
 ## Requirements
 
@@ -52,19 +52,28 @@ After installing, restart or reload OpenCode, then open **Settings → Extension
 
 If the browser cannot open the localhost callback, copy the full address from the browser's address bar and paste it into the **Complete sign-in** field on the plugin settings page.
 
-OAuth returns a regular Polza.ai API key; signing in again for the same organization rotates it. Revoke keys in the Polza.ai dashboard.
+OAuth returns a regular Polza.ai API key — one per app and organization. Signing in with OAuth again (on this or another device) replaces it: the old key stops working and the device that still has it shows “Ключ Polza.ai отклонён. Переподключите аккаунт.” (the key was rejected; reconnect the account). Revoke keys in the Polza.ai dashboard.
+
+### Multiple devices
+
+To use Polza.ai on several devices, create separate keys in the [Polza.ai dashboard → API keys](https://polza.ai/dashboard/api-keys) and connect each device with its own key via **Manual API key** (or `/connect` → `Polza.ai` → `Polza.ai API key`). Manual keys do not replace each other, so give each device its own. Use OAuth on only one device: signing in with OAuth on another device replaces the shared OAuth key.
 
 ### Manual API key
 
-Create a key in [Polza.ai dashboard → API keys](https://polza.ai/dashboard/api-keys) and enter it on the plugin settings page (or via `/connect` → `Polza.ai` → `Polza.ai API key`). The field is shown only while no account is connected.
+Create a key in [Polza.ai dashboard → API keys](https://polza.ai/dashboard/api-keys) and enter it on the plugin settings page (or via `/connect` → `Polza.ai` → `Polza.ai API key`). The field is available both for the first connection and for replacing the current one: the new key becomes active.
+
+### Reconnect and sign out
+
+- **Reconnect**: while an account is connected, the plugin settings page shows the **Reconnect account** section — sign in with OAuth again or enter a new API key. When the key fails, the popover shows a **Reconnect** button. The new key is saved as a separate active account; previous OpenCode accounts stay in the list until you remove them.
+- **Sign out / remove key**: the plugin cannot delete keys from OpenCode's credential store. Open **Settings → Providers** (the plugin settings page has an **Open Providers** button), click **⋯** next to **Polza.ai** and choose **Remove**. In the CLI/TUI: `opencode auth logout polza`. After removal the plugin shows the sign-in options again.
 
 MCP tokens are not needed and are not used.
 
 ## Usage
 
-- **Sidebar widget**: the bottom of the left sidebar shows `Polza.ai` and the current balance. Click it to open a popover with account name/email, balance, key limit and usage, update time, and buttons **Refresh**, **Dashboard**, **Configure**.
+- **Titlebar widget**: the right side of the titlebar shows `Polza.ai` and the current balance. Click it to open a popover with account name/email, balance, key limit and usage, update time, and buttons **Refresh**, **Dashboard**, **Configure**; on a key error a **Reconnect** button is added.
 - **Auto-refresh**: the balance refreshes every 60 seconds. Clicking the widget, completing sign-in, credential events and the command below refresh it immediately.
-- **Settings page**: shows the connected account or sign-in options.
+- **Settings page**: shows the connected account with reconnect and sign-out sections, or sign-in options.
 - **Commands**:
   - `Polza: Обновить аккаунт` — refresh the account and balance now
   - `Polza: Настройки аккаунта` — open plugin settings
@@ -115,6 +124,8 @@ Example IDs: `polza/deepseek/deepseek-v4.1-flash-1214#high`, `polza/anthropic/cl
 
 - **Plugin or widget is not visible**: make sure the plugin is enabled in **Settings → Extensions → Plugins** and the `server-rpc` capability was accepted. Reopen settings or restart OpenCode after updating the plugin.
 - **Browser does not return to localhost**: paste the full callback URL from the browser address bar into the plugin settings page.
+- **“Key rejected; reconnect the account” after signing in on another device**: the OAuth key is one per organization and is replaced on every OAuth sign-in. Reconnect the account on this device or use separate API keys for different devices.
+- **Cannot sign out**: remove the saved account in Settings → Providers (⋯ → Remove) or with `opencode auth logout polza`.
 - **Old manual PolzaAI provider is still listed**: remove it from the `providers` section of `opencode.jsonc` and restart OpenCode.
 
 ## Development
