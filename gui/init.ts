@@ -656,7 +656,12 @@ export default plugin.defineWindow((ctx) => {
     entries: [
       { id: "polza-account-connect", title: t("connectedTitle"), description: t("settingsDescription") },
     ],
-    render: (view) => view.Memo("polza-settings", version(), () => settingsContent(view)),
+    render: (view) =>
+      view.Memo(
+        "polza-settings",
+        `${version()}:${keyEditor.Version()}:${pasteEditor.Version()}`,
+        () => settingsContent(view),
+      ),
   })
 
   ctx.AddSetting({
